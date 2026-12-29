@@ -1,0 +1,16 @@
+{
+	# HTTP/3 would need UDP port 443 open as well.
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$APP_DOMAIN} {
+	request_body {
+		max_size 20MB
+	}
+	# Only public files are compressed. Compressing private answers can leak them bit by bit.
+	@public not path /api/*
+	encode @public zstd gzip
+	reverse_proxy app:3000
+}

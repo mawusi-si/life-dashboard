@@ -1,0 +1,20 @@
+# Private: user data, keys, settings
+/data/
+/secrets/
+/backups/
+.env
+.env.*
+!.env.example
+*.db
+*.backup
+
+# Made by "npm run fetch"
+/downloads/
+/public/fonts/
+/public/img/paintings/
+/public/texts/
+/public/vendor/
+
+node_modules/
+.DS_Store
+.claude/

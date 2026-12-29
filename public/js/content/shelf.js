@@ -1,0 +1,6 @@
+// A classic for each month, by authors who died more than 70 years ago, so out of copyright nearly everywhere. Page counts are known once the texts are fetched.
+const TITLES = [['persuasion', 'Persuasion', 'Jane Austen'], ['the-age-of-innocence', 'The Age of Innocence', 'Edith Wharton'], ['the-secret-garden', 'The Secret Garden', 'Frances Hodgson Burnett'], ['the-enchanted-april', 'The Enchanted April', 'Elizabeth von Arnim'],
+  ['anne-of-green-gables', 'Anne of Green Gables', 'L. M. Montgomery'], ['jane-eyre', 'Jane Eyre', 'Charlotte Brontë'], ['treasure-island', 'Treasure Island', 'Robert Louis Stevenson'], ['little-women', 'Little Women', 'Louisa May Alcott'],
+  ['the-wind-in-the-willows', 'The Wind in the Willows', 'Kenneth Grahame'], ['pride-and-prejudice', 'Pride and Prejudice', 'Jane Austen'], ['a-little-princess', 'A Little Princess', 'Frances Hodgson Burnett'], ['a-christmas-carol', 'A Christmas Carol', 'Charles Dickens']];
+const COLOURS = ['#4875AF', '#AE5C43', '#387F6B', '#A05D8C', '#AD5F22', '#6B4A8E', '#2C7D8D', '#C22B66', '#5D7D33', '#8A5530', '#B94F68', '#7D2C3B'];
+export const shelfFor = (year) => TITLES.map(([text, title, author], i) => ({ id: `${text}-${year}`, text, title, author, colour: COLOURS[i], month: `${year}-${String(i + 1).padStart(2, '0')}` }));

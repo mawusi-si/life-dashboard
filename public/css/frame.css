@@ -1,0 +1,61 @@
+/* The frame around every page: side menu, phone dock, sheets, messages. */
+#nav a, .dock button { color: var(--soft); text-decoration: none; font-weight: 700; }
+#nav [aria-current] { color: color-mix(in srgb, var(--rose) 82%, #000); }
+.rail { display: none; }
+.dock { position: fixed; z-index: 6; inset: auto 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto repeat(2, minmax(0, 1fr)); align-items: center; background: #fff; padding: 6px 4px max(8px, env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; box-shadow: 0 -3px 18px #4a254524; }
+.dock > a, .dock > button { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 50px; font-size: 13px; }
+.pillbar { display: flex; align-items: center; gap: 2px; margin-top: -30px; background: #fff; border-radius: 40px; padding: 6px; box-shadow: 0 0 0 2px var(--line), 0 5px 16px #4a254526; }
+.pillbar button { width: 46px; height: 52px; display: grid; place-items: center; color: var(--rose); border-radius: 26px; }
+.pillbar .plus { width: 56px; height: 56px; border-radius: 50%; background: var(--rose); color: #fff; } .plus .i { width: 28px; height: 28px; } .pillbar .on { background: var(--butter); }
+main { padding-bottom: 120px; } main.enter { animation: rise .45s ease-out; }
+.wrap { padding: 16px clamp(16px, 3vw, 32px) 0; max-width: 1184px; }
+.top { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 20px clamp(16px, 3vw, 32px) 0; max-width: 1184px; } .top .grow { flex-basis: 200px; } .top > .pet { width: 72px; animation: bob 3s ease-in-out infinite; } .top > .pet svg { max-height: 100px; }
+.notice { margin: 14px clamp(16px, 3vw, 32px) 0; max-width: 1120px; background: var(--butter); padding: 11px 18px; border-radius: 18px; font-weight: 700; }
+.loading { display: grid; justify-items: center; padding: 60px 20px; gap: 10px; text-align: center; } .loading svg { width: 110px; max-height: 170px; animation: bob 1.6s ease-in-out infinite; }
+
+dialog { border: 0; padding: 16px 18px 40px; color: inherit; background: var(--bg); width: 100%; max-width: 560px; max-height: 86dvh; overflow: auto; overscroll-behavior: contain; margin: auto auto 0; border-radius: 28px 28px 0 0; }
+dialog[open] { animation: up .3s ease-out; } dialog::backdrop { background: #4a254580; }
+dialog .sheet { display: grid; gap: 10px; } html:has(dialog[open]) { overflow: hidden; }
+.links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.links a, .links button { display: flex; gap: 10px; align-items: center; min-height: 52px; padding: 6px 14px; border-radius: 18px; background: #fff; color: var(--ink); font-weight: 700; font-size: 15px; line-height: 1.2; text-align: left; text-decoration: none; }
+
+.toast { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 20px; padding: 10px 18px; z-index: 12; width: max-content; max-width: 90vw; }
+.toast button { font-weight: 800; text-decoration: underline; padding: 4px 8px; }
+.xp { position: fixed; z-index: 13; transform: translate(-50%, -50%); background: #FFD23F; color: var(--ink); border-radius: 14px; padding: 3px 10px; font-size: 15px; font-weight: 800; pointer-events: none; animation: float 1.2s ease-out forwards; }
+.party { position: fixed; inset: 0; z-index: 20; pointer-events: none; display: grid; place-items: center; overflow: hidden; }
+.party i { position: absolute; top: -20px; left: var(--x); width: 10px; height: 16px; border-radius: 3px; background: var(--c); animation: fall 2.8s ease-in var(--wait) forwards; }
+.party p { background: #fff; border-radius: 30px; padding: 22px 30px; display: grid; justify-items: center; gap: 8px; font: 600 22px/1.2 var(--round); text-align: center; box-shadow: 0 14px 50px #4a254540; animation: pop .6s var(--pop); max-width: 86vw; } .party svg { width: 120px; }
+
+/* signing in and the first visit */
+.gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px 40px; }
+.gate > div { width: 100%; max-width: 440px; display: grid; gap: 14px; } .gate .pet { width: 104px; margin: 0 auto -6px; animation: bob 3s ease-in-out infinite; }
+.gate.wide > div { max-width: 640px; } .code { font: 700 20px/1.6 ui-monospace, Menlo, monospace; letter-spacing: 1px; background: var(--butter); border-radius: 16px; padding: 14px; text-align: center; overflow-wrap: anywhere; user-select: all; }
+.vibes { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vibes button { text-align: left; border-radius: 20px; background: #fff; padding: 6px 6px 10px; display: grid; gap: 2px; align-content: start; line-height: 1.25; box-shadow: 0 0 0 2px var(--line); }
+.vibes b, .vibes small { padding: 0 6px; } .vibes small { font-size: 13px; } .vibes [aria-pressed=true] { box-shadow: 0 0 0 3px var(--rose); }
+.vibes .thumb { height: 104px; border-radius: 15px; background: var(--bg) var(--pattern); display: grid; place-items: end center; overflow: hidden; margin-bottom: 5px; } .vibes .thumb svg:not(.pic) { height: 84px; width: auto; } .thumb .pic { width: 100%; height: 100%; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes up { from { transform: translateY(60px); opacity: 0; } }
+@keyframes bob { 50% { translate: 0 -6px; } }
+@keyframes pop { 0% { scale: .7; } 60% { scale: 1.14; } }
+@keyframes float { to { transform: translate(-50%, -90px); opacity: 0; } }
+@keyframes fall { to { transform: translateY(108vh) rotate(var(--turn)); } }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.1); } }
+.blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+
+@media (min-width: 860px) {
+  body.inside { padding-left: 226px; } main { padding-bottom: 130px; }
+  .dock { left: calc(50% + 113px); right: auto; bottom: 18px; transform: translateX(-50%); display: block; background: none; box-shadow: none; padding: 0; } .dock > a, .dock > button { display: none; }
+  .pillbar { margin: 0; padding: 8px 12px; gap: 8px; } .pillbar button { width: 52px; } .pillbar .plus { width: 60px; height: 60px; }
+  .rail { position: fixed; inset: 0 auto 0 0; width: 226px; padding: 16px 12px 24px; overflow: auto; background: #fff; display: flex; flex-direction: column; gap: 1px; }
+  .rail h3 { font: 800 13px/1 var(--text); color: var(--soft); margin: 14px 12px 5px; }
+  .rail a:not(.me) { display: flex; gap: 11px; align-items: center; padding: 0 12px; min-height: 44px; flex: none; border-radius: 22px; font-size: 15px; } .rail a[aria-current]:not(.me) { background: var(--pink); }
+  .me { display: flex; gap: 10px; align-items: center; background: var(--bg); border-radius: 20px; padding: 10px; margin-bottom: 6px; line-height: 1.25; } .me svg { width: 46px; height: 46px; flex: none; } .me b { color: var(--ink); } .me small { display: block; font-size: 13px; margin-bottom: 5px; } .me .bar { height: 8px; }
+  .new-tab { display: flex; gap: 11px; align-items: center; min-height: 44px; flex: none; margin: 12px 4px 0; padding: 0 12px; border-radius: 22px; border: 2px dashed var(--line); color: var(--rose); font-weight: 800; font-size: 15px; }
+  dialog { margin: auto; border-radius: 28px; padding-bottom: 24px; } .toast { bottom: 112px; }
+}
+@media (min-width: 1380px) { .wrap, .top { max-width: 1420px; } .notice { max-width: 1356px; } }
+#skip { position: fixed; left: 12px; top: -80px; z-index: 30; min-height: 44px; padding: 8px 18px; border-radius: 22px; background: var(--ink); color: #fff; font-weight: 800; } #skip:focus { top: 12px; } body:not(.inside) #skip { display: none; }
+h1:focus, [tabindex="-1"]:focus { outline: none; }
+@media (max-width: 359px) { .dock > a, .dock > button { font-size: 11px; } .pillbar { padding: 4px; gap: 0; } .pillbar button { width: 38px; } .pillbar .plus { width: 50px; height: 50px; } }

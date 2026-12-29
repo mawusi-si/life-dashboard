@@ -1,0 +1,61 @@
+# The app and, in front of it, Caddy, which gets and renews the https certificate by itself.
+# See docs/ONLINE.md.
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      APP_ORIGIN: https://${APP_DOMAIN:?Set APP_DOMAIN in .env}
+      DATA_KEY_FILE: /run/secrets/data_key
+      DATA_KEY_OLD: ${DATA_KEY_OLD:-}
+      TRUST_PROXY: "1"   # safe here: only Caddy can reach the app
+      SIGNUPS_OPEN: ${SIGNUPS_OPEN:-1}
+      MAX_DATA_GB: ${MAX_DATA_GB:-2}
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+    secrets: [data_key]
+    volumes:
+      - data:/data
+      - backups:/backups
+    networks: [inside]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 100
+    logging: &logs
+      options: { max-size: 10m, max-file: "3" }
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN in .env}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy-config:/config
+    networks: [inside, outside]
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    logging: *logs
+
+secrets:
+  data_key:
+    file: ./secrets/data_key
+
+networks:
+  inside: { internal: true }   # the app itself cannot reach the internet
+  outside: {}
+
+volumes:
+  data:
+  backups:
+  certificates:
+  caddy-config:
